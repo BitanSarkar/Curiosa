@@ -1,0 +1,454 @@
+/* Long-form article reading experience */
+
+.article {
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+  background: linear-gradient(180deg, var(--color-bg-2) 0%, var(--color-bg-1) 100%);
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-lg);
+  /* overflow: hidden removed so .article-action-strip can use position: sticky */
+  box-shadow: var(--shadow-soft);
+  position: relative;
+  /* Re-clip corners the non-overflow way */
+  clip-path: inset(0 round var(--radius-lg));
+}
+
+.article::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg,
+    transparent 0%,
+    var(--topic-color, var(--color-accent-glow)) 50%,
+    transparent 100%);
+  z-index: 1;
+}
+
+/* ---------- Hero ---------- */
+.article-hero {
+  position: relative;
+  width: 100%;
+  height: clamp(220px, 42vh, 480px);
+  overflow: hidden;
+  background: var(--color-bg-3);
+}
+
+@media (min-width: 600px) {
+  .article-hero {
+    height: clamp(280px, 45vh, 480px);
+  }
+}
+
+.article-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: var(--hero-image-filter);
+  display: block;
+}
+
+.article-hero-no-image {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(circle at 30% 30%, var(--topic-color, var(--color-accent-glow)) 0%, transparent 60%),
+    radial-gradient(circle at 70% 70%, var(--color-accent-glow) 0%, transparent 50%),
+    var(--color-bg-3);
+  font-size: 4rem;
+  color: var(--color-accent);
+  opacity: 0.5;
+  filter: drop-shadow(0 0 30px var(--color-accent-glow));
+}
+
+.article-hero-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: clamp(var(--space-4), 5vw, var(--space-7));
+  background: linear-gradient(180deg,
+    transparent 0%,
+    color-mix(in srgb, var(--color-bg-0) 40%, transparent) 50%,
+    color-mix(in srgb, var(--color-bg-0) 95%, transparent) 100%);
+  z-index: 2;
+}
+
+.article-topic {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--topic-color, var(--color-accent));
+  margin-bottom: var(--space-3);
+  align-self: flex-start;
+}
+
+.article-topic::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--topic-color, var(--color-accent));
+  box-shadow: 0 0 12px var(--topic-color, var(--color-accent));
+}
+
+.article-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 5vw, 2.8rem);
+  font-weight: 500;
+  line-height: 1.15;
+  margin-bottom: var(--space-2);
+  color: var(--color-ink);
+  letter-spacing: -0.01em;
+  max-width: 32ch;
+}
+
+/* Subtitle — plain, small, no italics */
+.article-subtitle {
+  font-family: var(--font-body);
+  font-style: normal;
+  font-size: 0.82rem;
+  font-weight: 400;
+  color: var(--color-ink-soft);
+  line-height: 1.5;
+  letter-spacing: 0.01em;
+  margin-bottom: var(--space-3);
+  max-width: 48ch;
+  opacity: 0.85;
+}
+
+.article-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  font-size: 0.78rem;
+  color: var(--color-ink-mute);
+  letter-spacing: 0.05em;
+}
+
+.article-meta-dot {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--color-ink-faint);
+}
+
+/* ---------- Quick action strip (below hero, sticky while scrolling) ---------- */
+.article-action-strip {
+  position: sticky;
+  top: 72px; /* just below the site-header (~76px on mobile) */
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-2) clamp(var(--space-3), 5vw, var(--space-5));
+  background: color-mix(in srgb, var(--color-bg-1) 88%, transparent);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--color-rule);
+}
+
+@media (min-width: 600px) {
+  .article-action-strip { top: 80px; gap: var(--space-2); }
+}
+
+/* Compact pill buttons inside the strip */
+.strip-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: var(--space-2) var(--space-3);
+  min-height: 38px;
+  border-radius: 999px;
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--color-ink-mute);
+  background: transparent;
+  border: 1px solid var(--color-rule);
+  cursor: pointer;
+  transition: color 0.2s var(--ease-out), background 0.2s var(--ease-out),
+              border-color 0.2s var(--ease-out);
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  white-space: nowrap;
+}
+
+.strip-btn:hover {
+  color: var(--color-accent);
+  background: var(--color-accent-glow);
+  border-color: color-mix(in srgb, var(--color-accent) 30%, transparent);
+}
+
+.strip-btn:active { transform: scale(0.97); }
+
+/* Pinned state */
+.strip-btn.is-pinned {
+  color: var(--color-accent);
+  border-color: color-mix(in srgb, var(--color-accent) 35%, transparent);
+  background: var(--color-accent-glow);
+}
+
+/* Listening / active state */
+.strip-btn.is-listening {
+  color: var(--color-accent);
+  border-color: color-mix(in srgb, var(--color-accent) 35%, transparent);
+  background: var(--color-accent-glow);
+}
+
+/* A− / A+ size scaler group */
+.strip-size-group {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--color-rule);
+  border-radius: 999px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.strip-size-group .strip-size-btn {
+  border: none;
+  border-radius: 0;
+  padding: var(--space-2) var(--space-3);
+  min-height: 38px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.strip-size-group .strip-size-btn:first-child {
+  border-right: 1px solid var(--color-rule);
+}
+
+/* Icon-only next/shuffle button */
+.strip-next-btn {
+  font-size: 1.15rem;
+  padding: var(--space-2) var(--space-3);
+  min-width: 40px;
+  justify-content: center;
+  border-color: transparent;
+  background: transparent;
+}
+
+.strip-next-btn:hover {
+  border-color: transparent;
+  background: transparent;
+}
+
+/* ---------- Body ---------- */
+.article-body {
+  padding: clamp(var(--space-5), 6vw, var(--space-8))
+           clamp(var(--space-4), 6vw, var(--space-7));
+  font-family: "Lora", Georgia, "Times New Roman", serif;
+  font-size: calc(1rem * var(--article-scale, 1));
+  line-height: 1.75;
+  color: var(--color-ink-soft);
+}
+
+@media (min-width: 600px) {
+  .article-body {
+    font-size: calc(1.08rem * var(--article-scale, 1));
+    line-height: 1.8;
+  }
+}
+
+.article-body > *:not(:last-child) {
+  margin-bottom: var(--space-5);
+}
+
+.article-body p:first-of-type::first-letter {
+  font-family: var(--font-display);
+  font-size: 3rem;
+  font-weight: 500;
+  float: left;
+  line-height: 0.9;
+  margin: 0.1em 0.1em 0 -0.05em;
+  color: var(--color-accent);
+}
+
+@media (min-width: 600px) {
+  .article-body p:first-of-type::first-letter {
+    font-size: 3.5rem;
+  }
+}
+
+.article-body h2 {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 500;
+  color: var(--color-ink);
+  margin-top: var(--space-6);
+  letter-spacing: -0.005em;
+}
+
+@media (min-width: 600px) {
+  .article-body h2 { font-size: 1.6rem; }
+}
+
+.article-body blockquote {
+  border-left: 2px solid var(--color-accent);
+  padding-left: var(--space-4);
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.15rem;
+  color: var(--color-ink);
+  line-height: 1.5;
+}
+
+@media (min-width: 600px) {
+  .article-body blockquote {
+    padding-left: var(--space-5);
+    font-size: 1.25rem;
+  }
+}
+
+.article-body em {
+  font-family: var(--font-display);
+  font-style: italic;
+  color: var(--color-accent);
+  font-weight: 500;
+}
+
+.article-body strong {
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+.article-divider {
+  display: flex;
+  justify-content: center;
+  margin: var(--space-6) 0;
+  color: var(--color-accent);
+  font-size: 1rem;
+  letter-spacing: 0.5em;
+  opacity: 0.6;
+}
+
+/* ---------- Footer ---------- */
+.article-footer {
+  border-top: 1px solid var(--color-rule);
+  padding: clamp(var(--space-4), 4vw, var(--space-6))
+           clamp(var(--space-4), 6vw, var(--space-7));
+  background: color-mix(in srgb, var(--color-bg-0) 30%, transparent);
+}
+
+.article-source {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 0.92rem;
+  color: var(--color-ink-mute);
+  margin-bottom: var(--space-2);
+  word-break: break-word;
+}
+
+.article-source a {
+  color: var(--color-accent-soft);
+  border-bottom: 1px dotted var(--color-accent-soft);
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.article-source a:hover {
+  color: var(--color-accent);
+  border-bottom-color: var(--color-accent);
+}
+
+.article-image-credit {
+  font-size: 0.75rem;
+  color: var(--color-ink-faint);
+  letter-spacing: 0.04em;
+  margin-bottom: var(--space-4);
+  word-break: break-word;
+}
+
+.article-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+@media (min-width: 600px) {
+  .article-actions {
+    gap: var(--space-3);
+  }
+}
+
+/* On small screens, stack actions full-width for big tap targets */
+@media (max-width: 480px) {
+  .article-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .article-actions .btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* ---------- Scroll progress bar ---------- */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: transparent;
+  z-index: 50;
+  pointer-events: none;
+}
+
+.scroll-progress-bar {
+  height: 100%;
+  width: 0%;
+  background: var(--color-accent);
+  box-shadow: 0 0 10px var(--color-accent-glow);
+  transition: width 0.05s linear;
+}
+
+/* ---------- Loading state ---------- */
+.view-loading {
+  min-height: 60vh;
+  display: grid;
+  place-items: center;
+}
+
+.loading-pulse {
+  text-align: center;
+  color: var(--color-ink-mute);
+}
+
+.loading-mark {
+  display: block;
+  font-size: 2.5rem;
+  color: var(--color-accent);
+  margin-bottom: var(--space-3);
+  filter: drop-shadow(0 0 20px var(--color-accent-glow));
+  animation: gentle-pulse 2.4s ease-in-out infinite;
+}
+
+@keyframes gentle-pulse {
+  0%, 100% { opacity: 0.5; transform: scale(1); }
+  50%      { opacity: 1; transform: scale(1.1); }
+}
+
+.loading-text {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.05rem;
+  padding: 0 var(--space-3);
+}
+
+@media (min-width: 600px) {
+  .loading-text { font-size: 1.15rem; }
+}

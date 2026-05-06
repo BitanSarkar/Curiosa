@@ -1,0 +1,205 @@
+/* ================================================================
+   THEME SYSTEM
+   Three themes selected via [data-theme] on the <html> element:
+     ember   — warm dark, amber accents (default)
+     vellum  — light parchment, sepia ink
+     astral  — deep midnight blue, cool cosmic
+   ================================================================ */
+
+/* ---------- Theme-invariant tokens ---------- */
+:root {
+  --font-display: "Cormorant Garamond", "Iowan Old Style", Georgia, serif;
+  --font-body: "Inter", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 14px;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --tap-target: 44px;
+}
+
+/* ---------- Ember (default — warm dark) ---------- */
+:root,
+:root[data-theme="ember"] {
+  --color-bg-0: #0a0a0f;
+  --color-bg-1: #111118;
+  --color-bg-2: #181822;
+  --color-bg-3: #1f1f2c;
+
+  --color-ink: #ece6d6;
+  --color-ink-soft: #c8c2b3;
+  --color-ink-mute: #8a8478;
+  --color-ink-faint: #5a554b;
+
+  --color-accent: #d4a574;
+  --color-accent-soft: #b8895a;
+  --color-accent-glow: rgba(212, 165, 116, 0.18);
+
+  --color-rule: rgba(236, 230, 214, 0.08);
+  --color-rule-strong: rgba(236, 230, 214, 0.18);
+
+  --color-vignette: rgba(0, 0, 0, 0.55);
+  --color-shadow: rgba(0, 0, 0, 0.55);
+  --color-shadow-soft: rgba(0, 0, 0, 0.35);
+
+  --topic-fiction: #b994d4;
+  --topic-history: #d4a574;
+  --topic-political: #c47b6c;
+  --topic-science: #7eb6c4;
+  --topic-biology: #88b87c;
+  --topic-tech: #9aa3d4;
+  --topic-bizarre: #d47ba8;
+  --topic-maths: #94d4c4;
+  --topic-news: #e0a888;
+  --topic-philosophy: #c4b888;
+
+  --grain-blend: overlay;
+  --grain-opacity: 0.035;
+
+  --hero-image-filter: brightness(0.55) saturate(0.9);
+
+  color-scheme: dark;
+}
+
+/* ---------- Vellum (light parchment) ---------- */
+:root[data-theme="vellum"] {
+  --color-bg-0: #f1e9d8;
+  --color-bg-1: #ece2cc;
+  --color-bg-2: #e6dabe;
+  --color-bg-3: #ddd0b0;
+
+  --color-ink: #2c241a;
+  --color-ink-soft: #4a3f30;
+  --color-ink-mute: #7a6c54;
+  --color-ink-faint: #a89a82;
+
+  --color-accent: #8b4a1f;
+  --color-accent-soft: #6b3a17;
+  --color-accent-glow: rgba(139, 74, 31, 0.14);
+
+  --color-rule: rgba(44, 36, 26, 0.10);
+  --color-rule-strong: rgba(44, 36, 26, 0.22);
+
+  --color-vignette: rgba(80, 60, 30, 0.20);
+  --color-shadow: rgba(80, 60, 30, 0.20);
+  --color-shadow-soft: rgba(80, 60, 30, 0.10);
+
+  --topic-fiction: #6b3a87;
+  --topic-history: #8b4a1f;
+  --topic-political: #8b3324;
+  --topic-science: #1f5a87;
+  --topic-biology: #2c6b1f;
+  --topic-tech: #3a3a87;
+  --topic-bizarre: #872b6b;
+  --topic-maths: #1f6b6b;
+  --topic-news: #a8442c;
+  --topic-philosophy: #6b5a1f;
+
+  --grain-blend: multiply;
+  --grain-opacity: 0.05;
+
+  --hero-image-filter: brightness(0.92) saturate(0.85) sepia(0.08);
+
+  color-scheme: light;
+}
+
+/* ---------- Astral (deep midnight blue) ---------- */
+:root[data-theme="astral"] {
+  --color-bg-0: #060914;
+  --color-bg-1: #0a1024;
+  --color-bg-2: #11193a;
+  --color-bg-3: #18224b;
+
+  --color-ink: #e0e8f4;
+  --color-ink-soft: #b8c3d8;
+  --color-ink-mute: #7a89a8;
+  --color-ink-faint: #4a5878;
+
+  --color-accent: #88c4e0;
+  --color-accent-soft: #6ba8c8;
+  --color-accent-glow: rgba(136, 196, 224, 0.20);
+
+  --color-rule: rgba(224, 232, 244, 0.08);
+  --color-rule-strong: rgba(224, 232, 244, 0.20);
+
+  --color-vignette: rgba(0, 0, 0, 0.5);
+  --color-shadow: rgba(0, 0, 0, 0.6);
+  --color-shadow-soft: rgba(0, 0, 0, 0.35);
+
+  --topic-fiction: #b894e0;
+  --topic-history: #c8b888;
+  --topic-political: #e09494;
+  --topic-science: #88c4e0;
+  --topic-biology: #94d4a8;
+  --topic-tech: #a8b8e0;
+  --topic-bizarre: #e094c4;
+  --topic-maths: #88e0c4;
+  --topic-news: #e0b894;
+  --topic-philosophy: #c4d488;
+
+  --grain-blend: overlay;
+  --grain-opacity: 0.03;
+
+  --hero-image-filter: brightness(0.5) saturate(0.85) hue-rotate(-10deg);
+
+  color-scheme: dark;
+}
+
+/* ---------- Theme-derived tokens (depend on the palette above) ---------- */
+:root {
+  --shadow-soft:
+    0 10px 40px var(--color-shadow),
+    0 2px 8px var(--color-shadow-soft);
+  --shadow-glow: 0 0 60px var(--color-accent-glow);
+}
+
+/* ---------- Body & global type ---------- */
+body {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--color-ink);
+  background:
+    radial-gradient(ellipse at top, var(--color-bg-2) 0%, var(--color-bg-0) 55%),
+    var(--color-bg-0);
+  background-attachment: fixed;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow-x: hidden;
+  transition:
+    background 0.4s var(--ease-out),
+    color 0.4s var(--ease-out);
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  letter-spacing: 0.005em;
+  line-height: 1.2;
+  color: var(--color-ink);
+}
+
+em {
+  font-family: var(--font-display);
+  font-style: italic;
+  color: var(--color-accent);
+  font-weight: 500;
+}
+
+::selection {
+  background: var(--color-accent-glow);
+  color: var(--color-ink);
+}

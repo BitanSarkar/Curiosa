@@ -1,0 +1,19 @@
+{
+  "_comment": "Daily cron at 04:00 UTC. Apply via: aws events put-rule --name curiosa-daily --schedule-expression 'cron(0 4 * * ? *)' --state ENABLED. Then aws events put-targets to attach the Lambda. The Lambda needs s3:GetObject and s3:PutObject on the bucket and at minimum 5min timeout, 512MB memory.",
+  "scheduleExpression": "cron(0 4 * * ? *)",
+  "name": "curiosa-daily",
+  "state": "ENABLED",
+  "lambdaConfig": {
+    "timeout": 900,
+    "memorySize": 1024,
+    "runtime": "nodejs20.x",
+    "handler": "handler.handler",
+    "environment": {
+      "CURIOSA_BUCKET": "set-me",
+      "CURIOSA_MODEL": "claude-opus-4-7",
+      "CURIOSA_STORIES_PER_DAY": "400",
+      "CURIOSA_CONCURRENCY": "6",
+      "ANTHROPIC_API_KEY": "set-me-via-secrets-manager"
+    }
+  }
+}
