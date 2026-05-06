@@ -2,9 +2,27 @@
 
 > *A new story every time you open it.*
 
+![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)
+![Node.js](https://img.shields.io/badge/node-%3E%3D20-brightgreen.svg)
+![Platform](https://img.shields.io/badge/platform-AWS-orange.svg)
+![Claude](https://img.shields.io/badge/AI-Claude%20by%20Anthropic-purple.svg)
+
 Curiosa is a Progressive Web App that delivers one beautifully written long-form story each time you visit. No algorithm, no feed, no endless scroll — just a single story drawn from a curated pool covering history, science, philosophy, biology, technology, mathematics, bizarre facts, and more.
 
 Live at **[curiosa.bitsar.net](https://curiosa.bitsar.net)**
+
+---
+
+## Features
+
+- **One story per visit** — a random article from a pool of thousands, rewritten into polished long-form prose by Claude
+- **14+ live content sources** — arXiv, Wikipedia, The Guardian, Hacker News, PubMed, Atlas Obscura, Reddit, and more
+- **Audio narration** — on-demand text-to-speech via Amazon Polly streamed as a pre-signed MP3
+- **Progressive Web App** — installable, offline-capable via Service Worker, works on any device
+- **Pin & save** — bookmark stories to revisit later, stored in `localStorage`
+- **Reader customization** — light/dark theme and adjustable font size
+- **Fully serverless** — Lambda + S3 + CloudFront, no database, no server to maintain
+- **Nightly refresh** — EventBridge triggers the generator every night so the pool stays fresh
 
 ---
 
@@ -175,6 +193,14 @@ CSS and JS are uploaded with a 1-year immutable cache; `index.html` is uploaded 
 ## Content sources
 
 The generator pulls seed material from: arXiv, Atlas Obscura, Global News RSS, The Guardian, Hacker News, Open Access magazines, OpenAlex, PubMed, Reddit, generic RSS feeds, Wikipedia (featured articles, daily news, and categorical), and more. Each source is a small self-contained module in `generator/sources/`.
+
+---
+
+## Contributing
+
+Bug reports and pull requests are welcome. For significant changes, open an issue first to discuss what you'd like to change.
+
+To add a new content source, create a file in `generator/sources/` that exports a single async function returning an array of objects with at least `{ title, url, text }`. Register it in `generator/sources/index.js` and it will be picked up automatically on the next generator run.
 
 ---
 
