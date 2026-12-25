@@ -9,7 +9,9 @@
 
 Curiosa is a Progressive Web App that delivers one beautifully written long-form story each time you visit. No algorithm, no feed, no endless scroll — just a single story drawn from a curated pool covering history, science, philosophy, biology, technology, mathematics, bizarre facts, and more.
 
-Live at **[curiosa.bitsar.net](https://curiosa.bitsar.net)**
+> **Status: retired (December 2026).** The hosted site and its AWS resources have been shut down. This repository is kept as a code archive.
+>
+> To run your own copy, replace the old addresses in `frontend/index.html`, `frontend/js/reader.js` (`NARRATE_URL`) and `narrate/index.js` (`BUCKET` and `ALLOWED_ORIGIN` defaults).
 
 ---
 
